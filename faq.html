@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GOWITHU - よくある質問</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .faq-hero {
+      background: var(--color-dark-section);
+      padding: 80px 80px 60px;
+      text-align: center;
+    }
+
+    .faq-hero h1 {
+      font-family: var(--font-serif);
+      font-size: 2.4rem;
+      font-weight: 300;
+      color: white;
+      margin-bottom: 12px;
+    }
+
+    .faq-hero p {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.9rem;
+    }
+
+    .faq-section {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 80px 40px 100px;
+    }
+
+    .faq-category {
+      margin-bottom: 52px;
+    }
+
+    .faq-category-title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--color-dark);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      padding: 20px 0;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--color-text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      transition: color 0.2s;
+    }
+
+    .faq-question:hover {
+      color: var(--color-accent);
+    }
+
+    .faq-question .icon {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(0,0,0,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: all 0.3s;
+      color: var(--color-muted);
+    }
+
+    .faq-item.open .faq-question .icon {
+      background: var(--color-dark);
+      border-color: var(--color-dark);
+      color: white;
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .faq-answer-inner {
+      padding: 0 0 20px 0;
+      font-size: 0.88rem;
+      line-height: 1.9;
+      color: var(--color-muted);
+    }
+
+    /* CTAセクション */
+    .faq-cta {
+      background: var(--color-dark);
+      padding: 60px 80px;
+      text-align: center;
+    }
+
+    .faq-cta h2 {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      font-weight: 300;
+      color: white;
+      margin-bottom: 12px;
+    }
+
+    .faq-cta p {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.9rem;
+      margin-bottom: 28px;
+    }
+
+    @media (max-width: 768px) {
+      .faq-hero { padding: 60px 20px; }
+      .faq-section { padding: 50px 20px 80px; }
+      .faq-cta { padding: 50px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">GOWITHU<span>•</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">トップ</a></li>
+    <li><a href="past-tours.html">過去の旅</a></li>
+    <li><a href="leader-apply.html">リーダーに応募</a></li>
+    <li><a href="faq.html" class="active">よくある質問</a></li>
+    <li><a href="https://line.me" class="btn-line" target="_blank">💬 LINEで相談</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-content">
+  <div class="faq-hero">
+    <div class="section-label center" style="justify-content:center; margin-bottom:16px;">FAQ</div>
+    <h1>よくある質問</h1>
+    <p>ご不明な点があれば公式LINEでもお気軽にご相談ください</p>
+  </div>
+
+  <div class="faq-section">
+
+    <!-- ▼ カテゴリ・質問・回答はすべて自由に変更できます ▼ -->
+
+    <!-- ツアー参加について -->
+    <div class="faq-category">
+      <div class="faq-category-title">🧳 ツアー参加について</div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>一人でも参加できますか？</span>
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">もちろん大歓迎です。GOWITHUのツアーは少人数制（最大15名程度）で、出発前にオンライン親睦会を実施するため、初対面でも安心して参加いただけます。参加者の7割以上が一人参加です。</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>申し込みから出発までの流れを教えてください。</span>
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">①公式LINEより仮申し込み → ②事務局より詳細資料・支払い方法のご案内 → ③プロデュース料のお支払い（旅行代金は後日別途） → ④参加確定・コミュニティへの招待 → ⑤事前オンライン親睦会 → ⑥出発、という流れです。</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>料金の支払い方法は？</span>
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">プロデュース料はクレジットカード・銀行振込でお支払いいただけます。旅行代金（航空券・宿泊費）は、提携旅行会社を通じた正規の旅行代金として、クレジットカードまたは銀行振込でのお支払いとなります。</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>ツアー中の写真や動画は撮影できますか？</span>
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">もちろんです！GOWITHUでは旅の記録制作もサービスの一つです。ただし、他の参加者の撮影については必ず同意を得てから行ってください。SNSへの投稿についても、ツアーごとのガイドラインに従ってください。</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>キャンセル規定を教えてください。</span>
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">具体的なキャンセル規定はツアー詳細ページにてご確認ください。プロデュース料と旅行代金で異なる規定が適用されます。詳細は公式LINEでもお答えいたします。旅行代金部分については旅行業法に基づくキャンセル規定が適用されます。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- リーダー応募について -->
+    <div class="faq-category">
+      <div class="faq-category-title">👤 リーダー応募について</div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>何人以上フォロワーがいれば応募できますか？</span>
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">フォロワー数の下限は設けていません。フォロワー数よりも、「何を体験として届けたいか」というビジョンとエンゲージメントの質を重視しています。まずはお気軽にご応募ください。</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>審査にはどのくらいの時間がかかりますか？</span>
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">フォーム送信後、3営業日以内に事務局よりご連絡します。その後、面談（30分程度）を経て審査結果をお知らせします。面談から審査結果までは通常1〜2週間です。</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>リーダーとして実際にどれくらい稼げますか？</span>
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">リーダーが設定するプロデュース料によりますが、1ツアーあたり10〜50万円程度の収益を得ているリーダーもいます。ただし金額はツアー内容・参加人数・リーダーの影響力によって大きく異なります。</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>旅行業の資格は必要ですか？</span>
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">不要です。旅行業法に基づく手配・販売は、GOWITHUが提携する旅行会社が担当します。リーダーは「体験プロデューサー」として旅の企画・演出を担っていただきます。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 安全・保険について -->
+    <div class="faq-category">
+      <div class="faq-category-title">🛡 安全・保険について</div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>海外旅行保険は自動で付きますか？</span>
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">はい。旅行代金に海外旅行保険が含まれています（プランにより補償内容が異なります）。詳細はご予約時にお送りする保険の案内書をご確認ください。</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>緊急時のサポート体制はありますか？</span>
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">24時間対応の緊急サポートラインを提携旅行会社が提供しています。万が一の際も安心してご対応いただけます。</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CTA -->
+  <div class="faq-cta">
+    <h2>解決しない質問はLINEへ</h2>
+    <p>公式LINEではスタッフが直接お答えします。お気軽にご相談ください。</p>
+    <a href="https://line.me" target="_blank" class="btn-primary" style="background:white; color:var(--color-dark); margin:0 auto; display:inline-flex;">💬 公式LINEに相談する →</a>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">GOWITHU<span>•</span></div>
+      <p class="footer-desc">好きな人と、本物の旅を。</p>
+    </div>
+    <div class="footer-col">
+      <h4>ページ</h4>
+      <ul>
+        <li><a href="index.html">トップ</a></li>
+        <li><a href="past-tours.html">過去の旅</a></li>
+        <li><a href="leader-apply.html">リーダーに応募</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>サポート</h4>
+      <ul>
+        <li><a href="#">特定商取引法に基づく表記</a></li>
+        <li><a href="#">プライバシーポリシー</a></li>
+        <li><a href="#">利用規約</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>お問い合わせ</h4>
+      <ul>
+        <li><a href="https://line.me" target="_blank">💬 公式LINE</a></li>
+        <li><a href="mailto:info@gowithu.jp">info@gowithu.jp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 GOWITHU Inc. All rights reserved.</span>
+  </div>
+</footer>
+
+<a href="https://line.me" target="_blank" class="float-line">公式LINEで相談 →</a>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const answer = item.querySelector('.faq-answer');
+    const isOpen = item.classList.contains('open');
+
+    // 全部閉じる
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-answer').style.maxHeight = '0';
+    });
+
+    // 押したものを開く（閉じていた場合のみ）
+    if (!isOpen) {
+      item.classList.add('open');
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+    }
+  }
+</script>
+</body>
+</html>

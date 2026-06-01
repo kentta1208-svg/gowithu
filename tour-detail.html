@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GOWITHU - ツアー詳細</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ===== ヒーロースライダー ===== */
+    .tour-hero {
+      position: relative;
+      height: 55vh;
+      min-height: 400px;
+      overflow: hidden;
+    }
+
+    .slider-wrap {
+      position: relative;
+      height: 100%;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .slide.active { opacity: 1; }
+
+    .slide-bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .slide-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.65) 100%);
+    }
+
+    .slide-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 40px 80px;
+      color: white;
+    }
+
+    .slide-location {
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      color: var(--color-accent-light);
+      margin-bottom: 10px;
+    }
+
+    .slide-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 300;
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+
+    .slide-meta {
+      display: flex;
+      gap: 24px;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.8);
+      flex-wrap: wrap;
+    }
+
+    .slide-meta span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .slider-prev, .slider-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: white;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+      backdrop-filter: blur(4px);
+      transition: background 0.3s;
+    }
+
+    .slider-prev { left: 20px; }
+    .slider-next { right: 20px; }
+    .slider-prev:hover, .slider-next:hover { background: rgba(255,255,255,0.35); }
+
+    .slider-dots {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.4);
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .dot.active { background: white; }
+
+    /* ===== スティッキーバー ===== */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      background: white;
+      border-top: 1px solid rgba(0,0,0,0.08);
+      padding: 14px 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+    }
+
+    .sticky-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sticky-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .sticky-sub {
+      font-size: 0.78rem;
+      color: var(--color-muted);
+    }
+
+    .sticky-remain {
+      font-size: 0.8rem;
+      color: #e65100;
+      font-weight: 500;
+    }
+
+    /* ===== メインレイアウト ===== */
+    .tour-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 40px 120px;
+    }
+
+    /* ===== タブ ===== */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 40px;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      padding-bottom: 0;
+    }
+
+    .tab-btn {
+      padding: 10px 24px;
+      border: none;
+      background: transparent;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--color-muted);
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: all 0.2s;
+      font-family: var(--font-sans);
+    }
+
+    .tab-btn.active {
+      color: var(--color-dark);
+      border-bottom-color: var(--color-dark);
+      font-weight: 500;
+    }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* ===== リーダープロフィール ===== */
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+
+    .section-label-sm {
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      color: var(--color-accent);
+      text-transform: uppercase;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .section-label-sm::before {
+      content: '';
+      width: 30px;
+      height: 1px;
+      background: var(--color-accent);
+    }
+
+    .leader-profile {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 28px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .leader-profile-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .leader-profile-top img {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .leader-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .leader-handle {
+      font-size: 0.82rem;
+      color: var(--color-accent);
+    }
+
+    .leader-bio {
+      font-size: 0.88rem;
+      line-height: 1.9;
+      color: var(--color-text);
+    }
+
+    /* ===== 特徴タブ ===== */
+    .feature-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .ftab-btn {
+      padding: 8px 20px;
+      border-radius: 50px;
+      border: 1.5px solid rgba(0,0,0,0.12);
+      background: transparent;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: var(--font-sans);
+    }
+
+    .ftab-btn.active {
+      background: var(--color-dark);
+      color: white;
+      border-color: var(--color-dark);
+    }
+
+    .feature-panel { display: none; }
+    .feature-panel.active { display: block; }
+
+    .feature-box {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .feature-box-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .feature-box-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(184,147,90,0.12);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .feature-box-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .feature-box-sub {
+      font-size: 0.78rem;
+      color: var(--color-muted);
+    }
+
+    .feature-list {
+      list-style: none;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      font-size: 0.88rem;
+    }
+
+    .feature-list li:last-child { border-bottom: none; }
+
+    .feature-list li .check {
+      color: var(--color-accent);
+      font-size: 1rem;
+      margin-top: 2px;
+    }
+
+    .feature-list li strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .feature-list li span {
+      color: var(--color-muted);
+      font-size: 0.8rem;
+    }
+
+    /* ===== スケジュール ===== */
+    .schedule-item {
+      display: flex;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .schedule-day {
+      width: 48px;
+      height: 48px;
+      background: var(--color-dark);
+      color: white;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.7rem;
+      gap: 2px;
+    }
+
+    .schedule-day strong { font-size: 1rem; }
+
+    .schedule-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .schedule-desc {
+      font-size: 0.83rem;
+      color: var(--color-muted);
+      line-height: 1.7;
+    }
+
+    /* ===== サイドバー ===== */
+    .sidebar-card {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 20px;
+      position: sticky;
+      top: 80px;
+    }
+
+    .sidebar-price {
+      font-size: 1.8rem;
+      font-weight: 700;
+      font-family: var(--font-serif);
+      margin-bottom: 4px;
+    }
+
+    .sidebar-price-note {
+      font-size: 0.78rem;
+      color: var(--color-muted);
+      margin-bottom: 20px;
+    }
+
+    .sidebar-details {
+      list-style: none;
+      margin-bottom: 20px;
+    }
+
+    .sidebar-details li {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 0.85rem;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .sidebar-details li:last-child { border-bottom: none; }
+    .sidebar-details li .label { color: var(--color-muted); }
+
+    .sidebar-remain {
+      background: #fff3e0;
+      color: #e65100;
+      text-align: center;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .btn-apply {
+      width: 100%;
+      padding: 16px;
+      background: var(--color-dark);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-apply:hover {
+      background: #333;
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 900px) {
+      .tour-layout {
+        grid-template-columns: 1fr;
+        padding: 40px 20px 100px;
+      }
+      .slide-content { padding: 30px 20px; }
+      .sticky-bar { padding: 12px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ナビゲーション -->
+<nav>
+  <a href="index.html" class="nav-logo">GOWITHU<span>•</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">トップ</a></li>
+    <li><a href="past-tours.html">過去の旅</a></li>
+    <li><a href="leader-apply.html">リーダーに応募</a></li>
+    <li><a href="faq.html">よくある質問</a></li>
+    <li><a href="https://line.me" class="btn-line" target="_blank">💬 LINEで相談</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ヒーロースライダー -->
+<div class="tour-hero page-content">
+  <div class="slider-wrap">
+
+    <!-- ▼ スライド1 ▼ -->
+    <div class="slide active" id="slide-0">
+      <!-- ▼ スライド画像URLを変更 ▼ -->
+      <img class="slide-bg" src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=1600" alt="サントリーニ">
+      <div class="slide-overlay"></div>
+    </div>
+
+    <!-- ▼ スライド2 ▼ -->
+    <div class="slide" id="slide-1">
+      <img class="slide-bg" src="https://images.unsplash.com/photo-1533105079780-92b9be482077?w=1600" alt="夕陽">
+      <div class="slide-overlay"></div>
+    </div>
+
+    <!-- ▼ スライド3 ▼ -->
+    <div class="slide" id="slide-2">
+      <img class="slide-bg" src="https://images.unsplash.com/photo-1504214208698-ea1916a2195a?w=1600" alt="海">
+      <div class="slide-overlay"></div>
+    </div>
+
+    <!-- スライドコンテンツ（共通） -->
+    <div class="slide-content">
+      <!-- ▼ ロケーション・タイトルを変更 ▼ -->
+      <p class="slide-location">ギリシャ・サントリーニ</p>
+      <h1 class="slide-title">憧れのあの人と、サントリーニ<br>の夕陽を見る旅</h1>
+      <div class="slide-meta">
+        <span>📅 4泊5日</span>
+        <!-- ▼ 定員・現在参加人数を変更 ▼ -->
+        <span>👥 最大12名 / 現在8名確定</span>
+        <span>👤 リーダー：高橋 美咲</span>
+      </div>
+    </div>
+
+    <button class="slider-prev" onclick="prevSlide()">‹</button>
+    <button class="slider-next" onclick="nextSlide()">›</button>
+
+    <div class="slider-dots">
+      <div class="dot active" onclick="goSlide(0)"></div>
+      <div class="dot" onclick="goSlide(1)"></div>
+      <div class="dot" onclick="goSlide(2)"></div>
+    </div>
+  </div>
+</div>
+
+<!-- メインレイアウト -->
+<div class="tour-layout">
+
+  <!-- 左：詳細コンテンツ -->
+  <div>
+    <!-- タブ -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('leader')">なぜこの旅を企画したのか</button>
+      <button class="tab-btn" onclick="switchTab('features')">体験の価値</button>
+      <button class="tab-btn" onclick="switchTab('schedule')">旅程</button>
+    </div>
+
+    <!-- タブ1：リーダー -->
+    <div class="tab-content active" id="tab-leader">
+      <div class="section-label-sm">LEADER PROFILE</div>
+      <h2 class="section-title">なぜこの旅を企画したのか</h2>
+      <div class="leader-profile" style="margin-top:24px;">
+        <div class="leader-profile-top">
+          <!-- ▼ リーダー画像・名前を変更 ▼ -->
+          <img src="https://i.pravatar.cc/120?img=1" alt="高橋美咲">
+          <div>
+            <div class="leader-name">高橋 美咲</div>
+            <div class="leader-handle">@misaki_travel</div>
+          </div>
+        </div>
+        <!-- ▼ リーダーの想いを変更 ▼ -->
+        <p class="leader-bio">
+          初めてサントリーニを訪れたのは5年前の一人旅でした。あのオレンジ色に染まる空と白い建物のコントラストが忘れられず、毎年通い続けています。<br><br>
+          「あの感動を、大切な人と分かち合いたい」という思いから、このツアーを企画しました。地元の人しか知らない隠れた展望台、本当においしいタベルナ（地元食堂）、ワイナリーでの夕陽カクテル—私だからこそ案内できる場所だけを厳選しています。<br><br>
+          12名という少人数で、ゆったりとした時間の流れの中で、あなたの「一生の思い出」を一緒に作りましょう。
+        </p>
+      </div>
+    </div>
+
+    <!-- タブ2：特徴 -->
+    <div class="tab-content" id="tab-features">
+      <div class="feature-tabs">
+        <button class="ftab-btn active" onclick="switchFtab('exp')">A. 体験の価値</button>
+        <button class="ftab-btn" onclick="switchFtab('safety')">B. 旅の安全</button>
+      </div>
+
+      <div class="feature-panel active" id="ftab-exp">
+        <div class="feature-box">
+          <div class="feature-box-header">
+            <div class="feature-box-icon">✨</div>
+            <div>
+              <div class="feature-box-title">体験の価値</div>
+              <div class="feature-box-sub">GOWITHUが提供する特別な体験</div>
+            </div>
+          </div>
+          <ul class="feature-list">
+            <li>
+              <span class="check">✓</span>
+              <div>
+                <strong>リーダーによる企画・演出</strong>
+                <span>リーダーのセンスで選んだスポット、カフェ、レストランを巡る特別な体験</span>
+              </div>
+            </li>
+            <li>
+              <span class="check">✓</span>
+              <div>
+                <strong>コミュニティ運営</strong>
+                <span>限定チャット、事前親睦会、デジタルしおりによる安心のコミュニティ作り</span>
+              </div>
+            </li>
+            <li>
+              <span class="check">✓</span>
+              <div>
+                <strong>旅の記録制作</strong>
+                <span>Vlog素材の撮影・編集、デジタル旅のしおりの作成</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feature-panel" id="ftab-safety">
+        <div class="feature-box">
+          <div class="feature-box-header">
+            <div class="feature-box-icon">🛡</div>
+            <div>
+              <div class="feature-box-title">旅の安全</div>
+              <div class="feature-box-sub">大手提携代理店が担当する安心の仕組み</div>
+            </div>
+          </div>
+          <ul class="feature-list">
+            <li>
+              <span class="check">✓</span>
+              <div>
+                <strong>航空券・宿泊の手配</strong>
+                <span>大手旅行会社（HIS等）が正規手続きで手配。法的にも安心です</span>
+              </div>
+            </li>
+            <li>
+              <span class="check">✓</span>
+              <div>
+                <strong>旅行保険</strong>
+                <span>海外旅行保険が自動付帯。緊急時のサポート体制も万全です</span>
+              </div>
+            </li>
+            <li>
+              <span class="check">✓</span>
+              <div>
+                <strong>二階建て決済</strong>
+                <span>プロデュース料と旅行代金を分離。透明性の高い料金体系</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- タブ3：旅程 -->
+    <div class="tab-content" id="tab-schedule">
+      <h2 class="section-title" style="margin-bottom:28px;">旅程</h2>
+
+      <!-- ▼ 各日程を変更 ▼ -->
+      <div class="schedule-item">
+        <div class="schedule-day"><span>DAY</span><strong>1</strong></div>
+        <div>
+          <div class="schedule-title">日本出発 → アテネ経由 → サントリーニ着</div>
+          <p class="schedule-desc">羽田 or 成田発。アテネでの乗り継ぎを経てサントリーニ着。ホテルチェックイン後、夕食は地元の小さなタベルナへ。</p>
+        </div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-day"><span>DAY</span><strong>2</strong></div>
+        <div>
+          <div class="schedule-title">イアの旧市街を散策 → ワイナリー訪問</div>
+          <p class="schedule-desc">午前は白い迷路のような路地を散策。午後は地元ワイナリーへ。美咲さんおすすめの絶景夕陽スポットでカクテルタイム。</p>
+        </div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-day"><span>DAY</span><strong>3</strong></div>
+        <div>
+          <div class="schedule-title">フィラ観光 → 隠れビーチへ</div>
+          <p class="schedule-desc">ケーブルカーでフィラへ。観光客の少ない隠れビーチで過ごす午後。夜はグループ専用ディナー（地元食材のフルコース）。</p>
+        </div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-day"><span>DAY</span><strong>4</strong></div>
+        <div>
+          <div class="schedule-title">自由行動 → お土産探し → 送別ディナー</div>
+          <p class="schedule-desc">午前は自由時間。午後はおすすめのお土産ショップを案内。夜は旅の締めくくりの送別ディナーで思い出を分かち合います。</p>
+        </div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-day"><span>DAY</span><strong>5</strong></div>
+        <div>
+          <div class="schedule-title">サントリーニ出発 → 日本帰国</div>
+          <p class="schedule-desc">フライト時間に合わせてホテル出発。アテネ経由で帰国。成田 or 羽田着。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 右：サイドバー -->
+  <div>
+    <div class="sidebar-card">
+      <!-- ▼ 料金を変更 ▼ -->
+      <div class="sidebar-price">¥368,000〜</div>
+      <p class="sidebar-price-note">おひとりさま参考予算（航空券・宿泊込み）</p>
+
+      <ul class="sidebar-details">
+        <li><span class="label">日程</span><span>4泊5日</span></li>
+        <!-- ▼ 開催日程を変更 ▼ -->
+        <li><span class="label">開催日</span><span>2026年9月12日〜16日</span></li>
+        <li><span class="label">定員</span><span>12名</span></li>
+        <li><span class="label">現在の参加者</span><span>8名確定</span></li>
+        <li><span class="label">目的地</span><span>ギリシャ・サントリーニ</span></li>
+        <li><span class="label">集合</span><span>羽田 or 成田空港</span></li>
+      </ul>
+
+      <!-- ▼ 残り枠数を変更 ▼ -->
+      <div class="sidebar-remain">🔥 残り4枠のみ！</div>
+
+      <button class="btn-apply" onclick="alert('LINEにて申し込みを受け付けています。公式LINEをご確認ください。')">
+        💬 合流を申し込む
+      </button>
+
+      <p style="font-size:0.75rem; color:var(--color-muted); text-align:center; margin-top:12px;">公式LINEにて詳細をご案内します</p>
+    </div>
+  </div>
+</div>
+
+<!-- スティッキーバー（スマホ向け） -->
+<div class="sticky-bar">
+  <div class="sticky-info">
+    <!-- ▼ ツアー名を変更 ▼ -->
+    <div class="sticky-title">憧れのあの人と、サントリーニの夕陽を見る旅</div>
+    <div class="sticky-sub">ギリシャ・サントリーニ &nbsp;·&nbsp; 4泊5日</div>
+  </div>
+  <div style="display:flex; align-items:center; gap:16px;">
+    <div class="sticky-remain">残り4枠</div>
+    <button class="btn-apply" style="width:auto; padding:12px 24px;" onclick="alert('LINEにて申し込みを受け付けています。')">💬 合流を申し込む</button>
+  </div>
+</div>
+
+<!-- LINE浮きボタン -->
+<a href="https://line.me" target="_blank" class="float-line" style="bottom:80px;">
+  公式LINEで相談 →
+</a>
+
+<script>
+  // ハンバーガーメニュー
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  // スライダー
+  let currentSlide = 0;
+  const totalSlides = document.querySelectorAll('.slide').length;
+
+  function goSlide(n) {
+    document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.dot').forEach(d => d.classList.remove('active'));
+    document.getElementById('slide-' + n).classList.add('active');
+    document.querySelectorAll('.dot')[n].classList.add('active');
+    currentSlide = n;
+  }
+
+  function nextSlide() {
+    goSlide((currentSlide + 1) % totalSlides);
+  }
+
+  function prevSlide() {
+    goSlide((currentSlide - 1 + totalSlides) % totalSlides);
+  }
+
+  // 自動スライド
+  setInterval(nextSlide, 5000);
+
+  // タブ切り替え
+  function switchTab(id) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // 特徴タブ
+  function switchFtab(id) {
+    document.querySelectorAll('.feature-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.ftab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('ftab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+</script>
+</body>
+</html>

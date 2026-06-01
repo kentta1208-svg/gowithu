@@ -1,0 +1,30 @@
+# ===== Netlify 設定ファイル =====
+
+[build]
+  publish = "."   # ルートフォルダをそのまま公開
+
+# Netlify Identity のリダイレクト設定（Decap CMS ログインに必要）
+[[redirects]]
+  from = "/admin/*"
+  to = "/admin/index.html"
+  status = 200
+
+# Identity API のプロキシ設定
+[[redirects]]
+  from = "/.netlify/identity"
+  to = "https://identity.netlify.com/v1/gotrue"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/.netlify/git/*"
+  to = "https://api.netlify.com/api/v1/sites/:site_id/git/:splat"
+  status = 200
+  force = true
+
+# セキュリティヘッダー
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"

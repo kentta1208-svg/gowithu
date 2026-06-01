@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GOWITHU - リーダーに応募</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .apply-hero {
+      background: var(--color-dark-section);
+      padding: 80px 80px 70px;
+      text-align: center;
+    }
+
+    .apply-hero h1 {
+      font-family: var(--font-serif);
+      font-size: 2.4rem;
+      font-weight: 300;
+      color: white;
+      margin-bottom: 14px;
+    }
+
+    .apply-hero p {
+      color: rgba(255,255,255,0.55);
+      max-width: 540px;
+      margin: 0 auto;
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+
+    /* 実績セクション */
+    .stats-bar {
+      background: var(--color-accent);
+      padding: 28px 80px;
+      display: flex;
+      justify-content: center;
+      gap: 80px;
+    }
+
+    .stat {
+      text-align: center;
+      color: white;
+    }
+
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 600;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      opacity: 0.85;
+    }
+
+    /* ステップ */
+    .steps-section {
+      padding: 80px 80px;
+      background: white;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+      position: relative;
+    }
+
+    .steps-grid::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: rgba(0,0,0,0.1);
+    }
+
+    .step-card {
+      text-align: center;
+      position: relative;
+    }
+
+    .step-num {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--color-dark);
+      color: white;
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .step-desc {
+      font-size: 0.82rem;
+      color: var(--color-muted);
+      line-height: 1.7;
+    }
+
+    /* メリットセクション */
+    .merits-section {
+      padding: 80px 80px;
+      background: var(--color-bg);
+    }
+
+    .merits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .merit-card {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .merit-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .merit-title {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .merit-desc {
+      font-size: 0.85rem;
+      color: var(--color-muted);
+      line-height: 1.8;
+    }
+
+    /* テスティモニアル */
+    .testimonials-section {
+      padding: 80px 80px;
+      background: white;
+      text-align: center;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+      text-align: left;
+    }
+
+    .testimonial-card {
+      background: var(--color-bg);
+      border-radius: var(--border-radius);
+      padding: 28px;
+    }
+
+    .testimonial-leader {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .testimonial-leader img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .testimonial-text {
+      font-size: 0.85rem;
+      line-height: 1.9;
+    }
+
+    /* 応募フォーム */
+    .apply-section {
+      padding: 80px 80px;
+      background: var(--color-bg);
+    }
+
+    .apply-box {
+      background: white;
+      border-radius: 16px;
+      padding: 48px;
+      max-width: 640px;
+      margin: 0 auto;
+      box-shadow: var(--shadow-card);
+    }
+
+    .apply-box h2 {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .apply-box p {
+      color: var(--color-muted);
+      font-size: 0.88rem;
+      margin-bottom: 32px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .form-group label .required {
+      color: #e53935;
+      margin-left: 4px;
+      font-size: 0.78rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid rgba(0,0,0,0.12);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-family: var(--font-sans);
+      color: var(--color-text);
+      background: var(--color-bg);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--color-accent);
+      background: white;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 16px;
+      background: var(--color-dark);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: all 0.2s;
+      font-family: var(--font-sans);
+    }
+
+    .form-submit:hover {
+      background: #333;
+    }
+
+    @media (max-width: 768px) {
+      .apply-hero { padding: 60px 20px; }
+      .stats-bar { flex-direction: column; gap: 20px; padding: 30px 20px; }
+      .steps-section, .merits-section, .testimonials-section, .apply-section { padding: 60px 20px; }
+      .steps-grid, .merits-grid, .testimonials-grid { grid-template-columns: 1fr; }
+      .steps-grid::before { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+      .apply-box { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">GOWITHU<span>•</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">トップ</a></li>
+    <li><a href="past-tours.html">過去の旅</a></li>
+    <li><a href="leader-apply.html" class="active">リーダーに応募</a></li>
+    <li><a href="faq.html">よくある質問</a></li>
+    <li><a href="https://line.me" class="btn-line" target="_blank">💬 LINEで相談</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-content">
+
+  <!-- ヒーロー -->
+  <div class="apply-hero">
+    <div class="section-label center" style="justify-content:center; margin-bottom:16px;">BECOME A LEADER</div>
+    <h1>あなたの「好き」を旅にする</h1>
+    <p>GOWITHUのリーダーになれば、あなたが企画した旅を実現できます。集客・手配・決済はすべて事務局がサポート。あなたは体験の設計だけに集中してください。</p>
+  </div>
+
+  <!-- 実績バー -->
+  <!-- ▼ 数字を実績に合わせて変更 ▼ -->
+  <div class="stats-bar">
+    <div class="stat">
+      <span class="stat-num">12+</span>
+      <span class="stat-label">リーダー数</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">6件</span>
+      <span class="stat-label">完売ツアー</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">¥1.2M+</span>
+      <span class="stat-label">リーダー総収益</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">98%</span>
+      <span class="stat-label">参加者満足度</span>
+    </div>
+  </div>
+
+  <!-- ステップ -->
+  <section class="steps-section">
+    <div style="text-align:center;">
+      <div class="section-label center">HOW IT WORKS</div>
+      <h2 style="font-family:var(--font-serif); font-size:2rem; font-weight:400;">リーダーになるまでの流れ</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-title">応募フォーム提出</div>
+        <p class="step-desc">下記フォームに必要事項を入力して送信。SNSアカウントなどもご記入ください。</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-title">事務局との面談</div>
+        <p class="step-desc">審査通過後、ZoomまたはLINEビデオで30分程度のヒアリングを実施します。</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-title">ツアー企画・承認</div>
+        <p class="step-desc">企画書をもとに旅程・価格を設定。事務局と共同で詰めていきます。</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <div class="step-title">募集開始・出発！</div>
+        <p class="step-desc">公式サイト＆SNSで告知。定員が集まったら出発。最高の旅を実現！</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- メリット -->
+  <section class="merits-section">
+    <div style="text-align:center;">
+      <div class="section-label center">LEADER BENEFITS</div>
+      <h2 style="font-family:var(--font-serif); font-size:2rem; font-weight:400;">GOWITHUリーダーの特典</h2>
+    </div>
+    <div class="merits-grid">
+      <div class="merit-card">
+        <span class="merit-icon">💰</span>
+        <div class="merit-title">プロデュース料の収益化</div>
+        <p class="merit-desc">旅行代金とは別にプロデュース料を設定できます。あなたの企画力・影響力が直接収益に。</p>
+      </div>
+      <div class="merit-card">
+        <span class="merit-icon">🤝</span>
+        <div class="merit-title">運営はすべてお任せ</div>
+        <p class="merit-desc">航空券・宿泊手配、参加者対応、決済処理—煩雑な業務は事務局が全部担当します。</p>
+      </div>
+      <div class="merit-card">
+        <span class="merit-icon">📣</span>
+        <div class="merit-title">集客サポート</div>
+        <p class="merit-desc">公式サイト掲載はもちろん、SNS告知・LINE配信でリーチを最大化します。</p>
+      </div>
+      <div class="merit-card">
+        <span class="merit-icon">🎬</span>
+        <div class="merit-title">コンテンツ制作支援</div>
+        <p class="merit-desc">旅の記録をVlogやレポートとしてまとめ、あなたのSNS発信素材として提供します。</p>
+      </div>
+      <div class="merit-card">
+        <span class="merit-icon">🛡</span>
+        <div class="merit-title">法的に安全な仕組み</div>
+        <p class="merit-desc">旅行業法に基づいた手配を代理店が担当。個人では難しいグレーゾーンを解消します。</p>
+      </div>
+      <div class="merit-card">
+        <span class="merit-icon">🌟</span>
+        <div class="merit-title">ブランド価値の向上</div>
+        <p class="merit-desc">「ツアーリーダー」としての実績がブランディングにも直結。あなたの影響力が広がります。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- テスティモニアル -->
+  <section class="testimonials-section">
+    <div class="section-label center">TESTIMONIALS</div>
+    <h2 style="font-family:var(--font-serif); font-size:2rem; font-weight:400;">先輩リーダーの声</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-leader">
+          <img src="https://i.pravatar.cc/60?img=3" alt="佐藤凛">
+          <div>
+            <div style="font-weight:600; font-size:0.9rem;">佐藤 凛</div>
+            <div style="font-size:0.78rem; color:var(--color-muted);">@rin_photo</div>
+          </div>
+        </div>
+        <p class="testimonial-text">「自分のセンスで企画したツアーが実現した時の感動は何物にも代えられません。ファンからの言葉が、今までの投稿とは違う深さを感じさせてくれました。」</p>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-leader">
+          <img src="https://i.pravatar.cc/60?img=7" alt="田中翔太">
+          <div>
+            <div style="font-weight:600; font-size:0.9rem;">田中 翔太</div>
+            <div style="font-size:0.78rem; color:var(--color-muted);">@shota_foodie</div>
+          </div>
+        </div>
+        <p class="testimonial-text">「集客とか手配とか全部わからなかったけど、事務局が全部やってくれたので企画するだけで楽しめました。自分がやりたいことだけに集中できて最高でした。」</p>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-leader">
+          <img src="https://i.pravatar.cc/60?img=2" alt="中村優衣">
+          <div>
+            <div style="font-weight:600; font-size:0.9rem;">中村 優衣</div>
+            <div style="font-size:0.78rem; color:var(--color-muted);">@yui_yoga</div>
+          </div>
+        </div>
+        <p class="testimonial-text">「バリのリトリートツアーを企画したんですが、参加者から『人生が変わった』って言ってもらえて。自分の得意を旅にして、誰かの人生に影響を与えられるって最高です。」</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 応募フォーム -->
+  <section class="apply-section" id="apply">
+    <div class="section-label center" style="justify-content:center; margin-bottom:16px; text-align:center;">APPLY NOW</div>
+    <div class="apply-box">
+      <h2>リーダー応募フォーム</h2>
+      <p>まずはお気軽にご応募ください。担当者から3営業日以内にご連絡いたします。</p>
+
+      <!-- ▼ フォームの項目は自由に変更・追加できます ▼ -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>お名前<span class="required">必須</span></label>
+          <input type="text" placeholder="山田 太郎" id="f-name">
+        </div>
+        <div class="form-group">
+          <label>フリガナ</label>
+          <input type="text" placeholder="ヤマダ タロウ" id="f-kana">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>メールアドレス<span class="required">必須</span></label>
+        <input type="email" placeholder="example@email.com" id="f-email">
+      </div>
+
+      <div class="form-group">
+        <label>SNSアカウント（Instagram / YouTube / TikTok等）<span class="required">必須</span></label>
+        <input type="text" placeholder="@your_account" id="f-sns">
+      </div>
+
+      <div class="form-group">
+        <label>フォロワー数（合計）</label>
+        <select id="f-followers">
+          <option value="">選択してください</option>
+          <option>1,000〜5,000</option>
+          <option>5,000〜10,000</option>
+          <option>10,000〜50,000</option>
+          <option>50,000〜100,000</option>
+          <option>100,000以上</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>企画したい旅のイメージ<span class="required">必須</span></label>
+        <textarea placeholder="例：バリ島でのヨガリトリート。自分のファンと一緒に、心も体もリセットできる旅を企画したいです。" id="f-idea"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>自由記入欄</label>
+        <textarea placeholder="ご質問・ご要望などあればご記入ください。" id="f-note"></textarea>
+      </div>
+
+      <button class="form-submit" onclick="submitForm()">応募する →</button>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">GOWITHU<span>•</span></div>
+      <p class="footer-desc">好きな人と、本物の旅を。</p>
+    </div>
+    <div class="footer-col">
+      <h4>ページ</h4>
+      <ul>
+        <li><a href="index.html">トップ</a></li>
+        <li><a href="past-tours.html">過去の旅</a></li>
+        <li><a href="leader-apply.html">リーダーに応募</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>サポート</h4>
+      <ul>
+        <li><a href="#">特定商取引法に基づく表記</a></li>
+        <li><a href="#">プライバシーポリシー</a></li>
+        <li><a href="#">利用規約</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>お問い合わせ</h4>
+      <ul>
+        <li><a href="https://line.me" target="_blank">💬 公式LINE</a></li>
+        <li><a href="mailto:info@gowithu.jp">info@gowithu.jp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 GOWITHU Inc. All rights reserved.</span>
+  </div>
+</footer>
+
+<a href="https://line.me" target="_blank" class="float-line">公式LINEで相談 →</a>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  function submitForm() {
+    const name = document.getElementById('f-name').value;
+    const email = document.getElementById('f-email').value;
+    const sns = document.getElementById('f-sns').value;
+    const idea = document.getElementById('f-idea').value;
+
+    if (!name || !email || !sns || !idea) {
+      alert('必須項目をすべて入力してください。');
+      return;
+    }
+    // ▼ ここに実際の送信処理（Google Forms連携など）を追加できます ▼
+    alert('ご応募ありがとうございます！\n3営業日以内にご連絡いたします。');
+  }
+</script>
+</body>
+</html>

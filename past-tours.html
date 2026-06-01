@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GOWITHU - 過去の旅</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page-hero {
+      background: var(--color-dark-section);
+      padding: 80px 80px 60px;
+      text-align: center;
+    }
+
+    .page-hero h1 {
+      font-family: var(--font-serif);
+      font-size: 2.4rem;
+      font-weight: 300;
+      color: white;
+      margin-bottom: 12px;
+    }
+
+    .page-hero p {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.9rem;
+    }
+
+    .tours-section {
+      padding: 60px 80px 80px;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 8px 20px;
+      border-radius: 50px;
+      border: 1.5px solid rgba(0,0,0,0.12);
+      background: white;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: var(--font-sans);
+      color: var(--color-text);
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--color-dark);
+      color: white;
+      border-color: var(--color-dark);
+    }
+
+    @media (max-width: 768px) {
+      .page-hero { padding: 60px 20px 40px; }
+      .tours-section { padding: 40px 20px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">GOWITHU<span>•</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">トップ</a></li>
+    <li><a href="past-tours.html" class="active">過去の旅</a></li>
+    <li><a href="leader-apply.html">リーダーに応募</a></li>
+    <li><a href="faq.html">よくある質問</a></li>
+    <li><a href="https://line.me" class="btn-line" target="_blank">💬 LINEで相談</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-content">
+  <div class="page-hero">
+    <div class="section-label center" style="justify-content:center; margin-bottom:16px;">PAST TOURS</div>
+    <h1>過去の旅</h1>
+    <p>これまでにGOWITHUで実現した、すべての旅の記録</p>
+  </div>
+
+  <div class="tours-section">
+    <!-- フィルター -->
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterTours('all', this)">すべて</button>
+      <button class="filter-btn" onclick="filterTours('絶景', this)">絶景</button>
+      <button class="filter-btn" onclick="filterTours('グルメ', this)">グルメ</button>
+      <button class="filter-btn" onclick="filterTours('ヨガ', this)">ヨガ</button>
+      <button class="filter-btn" onclick="filterTours('サウナ', this)">サウナ</button>
+      <button class="filter-btn" onclick="filterTours('撮影', this)">撮影</button>
+      <button class="filter-btn" onclick="filterTours('地方', this)">地方創生</button>
+    </div>
+
+    <div class="cards-grid" id="toursGrid">
+
+      <!-- ▼ 各ツアーカードのデータを変更してください ▼ -->
+      <div class="tour-card" data-tags="絶景">
+        <div class="card-image-wrap">
+          <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=600" alt="サントリーニ">
+          <span class="card-badge">絶景</span>
+          <div class="card-status">SOLD OUT</div>
+        </div>
+        <div class="card-body">
+          <div class="card-leader">
+            <img src="https://i.pravatar.cc/60?img=1" alt="">
+            <div>
+              <div class="card-leader-name">高橋 美咲</div>
+              <div style="font-size:0.75rem;color:var(--color-muted);">@misaki_travel</div>
+            </div>
+          </div>
+          <h3 class="card-title">憧れのあの人と、サントリーニの夕陽を見る旅</h3>
+          <p class="card-meta">📍 ギリシャ・サントリーニ &nbsp;|&nbsp; 4泊5日</p>
+          <div class="card-tags"><span class="tag">夕陽鑑賞</span><span class="tag">ワイナリー</span><span class="tag">地元グルメ</span></div>
+          <button onclick="alert('次回開催の通知を登録しました！')" style="width:100%;padding:12px;background:var(--color-dark);color:white;border:none;border-radius:50px;cursor:pointer;font-size:0.82rem;margin-top:12px;">💬 次回開催をLINEで受け取る</button>
+        </div>
+      </div>
+
+      <div class="tour-card" data-tags="サウナ">
+        <div class="card-image-wrap">
+          <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600" alt="京都">
+          <span class="card-badge">サウナ</span>
+          <div class="card-status">SOLD OUT</div>
+        </div>
+        <div class="card-body">
+          <div class="card-leader">
+            <img src="https://i.pravatar.cc/60?img=2" alt="">
+            <div>
+              <div class="card-leader-name">中村 優衣</div>
+              <div style="font-size:0.75rem;color:var(--color-muted);">@yui_yoga</div>
+            </div>
+          </div>
+          <h3 class="card-title">ファンと過ごす、京都の美容サウナリトリート</h3>
+          <p class="card-meta">📍 日本・京都 &nbsp;|&nbsp; 1泊2日</p>
+          <div class="card-tags"><span class="tag">サウナ</span><span class="tag">ヨガ</span><span class="tag">自然食</span></div>
+          <button onclick="alert('次回開催の通知を登録しました！')" style="width:100%;padding:12px;background:var(--color-dark);color:white;border:none;border-radius:50px;cursor:pointer;font-size:0.82rem;margin-top:12px;">💬 次回開催をLINEで受け取る</button>
+        </div>
+      </div>
+
+      <div class="tour-card" data-tags="撮影 絶景">
+        <div class="card-image-wrap">
+          <img src="https://images.unsplash.com/photo-1499856374560-0a5a9b396b63?w=600" alt="北海道">
+          <span class="card-badge">Photo</span>
+          <div class="card-status">SOLD OUT</div>
+        </div>
+        <div class="card-body">
+          <div class="card-leader">
+            <img src="https://i.pravatar.cc/60?img=3" alt="">
+            <div>
+              <div class="card-leader-name">佐藤 凛</div>
+              <div style="font-size:0.75rem;color:var(--color-muted);">@rin_photo</div>
+            </div>
+          </div>
+          <h3 class="card-title">Photo Tour in 北海道・富良野の絶景ラベンダー畑</h3>
+          <p class="card-meta">📍 日本・北海道 &nbsp;|&nbsp; 2泊3日</p>
+          <div class="card-tags"><span class="tag">撮影</span><span class="tag">絶景</span><span class="tag">北海道</span></div>
+          <button onclick="alert('次回開催の通知を登録しました！')" style="width:100%;padding:12px;background:var(--color-dark);color:white;border:none;border-radius:50px;cursor:pointer;font-size:0.82rem;margin-top:12px;">💬 次回開催をLINEで受け取る</button>
+        </div>
+      </div>
+
+      <div class="tour-card" data-tags="グルメ">
+        <div class="card-image-wrap">
+          <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600" alt="ドバイ">
+          <span class="card-badge">グルメ</span>
+          <div class="card-status">SOLD OUT</div>
+        </div>
+        <div class="card-body">
+          <div class="card-leader">
+            <img src="https://i.pravatar.cc/60?img=7" alt="">
+            <div>
+              <div class="card-leader-name">田中 翔太</div>
+              <div style="font-size:0.75rem;color:var(--color-muted);">@shota_foodie</div>
+            </div>
+          </div>
+          <h3 class="card-title">世界最先端の食を体験！ドバイ美食ツアー</h3>
+          <p class="card-meta">📍 UAE・ドバイ &nbsp;|&nbsp; 4泊5日</p>
+          <div class="card-tags"><span class="tag">ミシュラン</span><span class="tag">砂漠体験</span><span class="tag">絶景</span></div>
+          <button onclick="alert('次回開催の通知を登録しました！')" style="width:100%;padding:12px;background:var(--color-dark);color:white;border:none;border-radius:50px;cursor:pointer;font-size:0.82rem;margin-top:12px;">💬 次回開催をLINEで受け取る</button>
+        </div>
+      </div>
+
+      <div class="tour-card" data-tags="ヨガ 絶景">
+        <div class="card-image-wrap">
+          <img src="https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?w=600" alt="バリ">
+          <span class="card-badge">ヨガ</span>
+          <div class="card-status">SOLD OUT</div>
+        </div>
+        <div class="card-body">
+          <div class="card-leader">
+            <img src="https://i.pravatar.cc/60?img=9" alt="">
+            <div>
+              <div class="card-leader-name">中村 ゆい</div>
+              <div style="font-size:0.75rem;color:var(--color-muted);">@yui_yoga</div>
+            </div>
+          </div>
+          <h3 class="card-title">バリ島・ウブドでのリトリートヨガツアー</h3>
+          <p class="card-meta">📍 インドネシア・バリ &nbsp;|&nbsp; 5泊6日</p>
+          <div class="card-tags"><span class="tag">ヨガ</span><span class="tag">瞑想</span><span class="tag">リトリート</span></div>
+          <button onclick="alert('次回開催の通知を登録しました！')" style="width:100%;padding:12px;background:var(--color-dark);color:white;border:none;border-radius:50px;cursor:pointer;font-size:0.82rem;margin-top:12px;">💬 次回開催をLINEで受け取る</button>
+        </div>
+      </div>
+
+      <div class="tour-card" data-tags="地方 グルメ">
+        <div class="card-image-wrap">
+          <img src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=600" alt="島根">
+          <span class="card-badge">地方創生</span>
+          <div class="card-status">SOLD OUT</div>
+        </div>
+        <div class="card-body">
+          <div class="card-leader">
+            <img src="https://i.pravatar.cc/60?img=11" alt="">
+            <div>
+              <div class="card-leader-name">田中 健太</div>
+              <div style="font-size:0.75rem;color:var(--color-muted);">@kenta_local</div>
+            </div>
+          </div>
+          <h3 class="card-title">地方創生体験！島根のワイナリーと神話の旅</h3>
+          <p class="card-meta">📍 日本・島根 &nbsp;|&nbsp; 2泊3日</p>
+          <div class="card-tags"><span class="tag">ワイン</span><span class="tag">神話</span><span class="tag">自然</span></div>
+          <button onclick="alert('次回開催の通知を登録しました！')" style="width:100%;padding:12px;background:var(--color-dark);color:white;border:none;border-radius:50px;cursor:pointer;font-size:0.82rem;margin-top:12px;">💬 次回開催をLINEで受け取る</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">GOWITHU<span>•</span></div>
+      <p class="footer-desc">好きな人と、本物の旅を。</p>
+    </div>
+    <div class="footer-col">
+      <h4>ページ</h4>
+      <ul>
+        <li><a href="index.html">トップ</a></li>
+        <li><a href="past-tours.html">過去の旅</a></li>
+        <li><a href="leader-apply.html">リーダーに応募</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>サポート</h4>
+      <ul>
+        <li><a href="#">特定商取引法に基づく表記</a></li>
+        <li><a href="#">プライバシーポリシー</a></li>
+        <li><a href="#">利用規約</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>お問い合わせ</h4>
+      <ul>
+        <li><a href="https://line.me" target="_blank">💬 公式LINE</a></li>
+        <li><a href="mailto:info@gowithu.jp">info@gowithu.jp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 GOWITHU Inc. All rights reserved.</span>
+  </div>
+</footer>
+
+<a href="https://line.me" target="_blank" class="float-line">公式LINEで相談 →</a>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  function filterTours(tag, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.querySelectorAll('#toursGrid .tour-card').forEach(card => {
+      if (tag === 'all' || card.dataset.tags.includes(tag)) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+</script>
+</body>
+</html>

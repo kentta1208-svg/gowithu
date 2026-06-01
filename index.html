@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GOWITHU - トップ</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ===== ヒーローセクション ===== */
+    .hero {
+      position: relative;
+      height: 90vh;
+      min-height: 600px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background: #1a1a2e;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      /* ここにヒーロー画像URLを入力 例: url('https://...') */
+      background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.1) 60%, transparent 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 0 80px 80px;
+      max-width: 800px;
+    }
+
+    .hero-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--color-accent-light);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 300;
+      color: white;
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.8;
+      margin-bottom: 36px;
+      max-width: 520px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-btns .btn-primary {
+      background: white;
+      color: var(--color-dark);
+    }
+
+    .hero-btns .btn-outline {
+      color: white;
+      border-color: white;
+    }
+
+    .hero-btns .btn-outline:hover {
+      background: white;
+      color: var(--color-dark);
+    }
+
+    /* ===== 募集中ツアーセクション ===== */
+    .section-tours {
+      padding: 80px 80px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--color-muted);
+      font-size: 0.9rem;
+    }
+
+    /* ===== 特徴セクション ===== */
+    .section-features {
+      background: var(--color-dark-section);
+      padding: 60px 80px;
+    }
+
+    .features-inner {
+      margin-bottom: 48px;
+    }
+
+    .features-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 28px 32px;
+      background: rgba(255,255,255,0.06);
+      border-radius: var(--border-radius);
+      margin-bottom: 36px;
+    }
+
+    .features-banner-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(184,147,90,0.2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .features-banner-text h3 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: white;
+      margin-bottom: 8px;
+    }
+
+    .features-banner-text p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.8;
+    }
+
+    .features-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: rgba(255,255,255,0.05);
+      border-radius: var(--border-radius);
+      padding: 32px 28px;
+      text-align: center;
+      transition: background var(--transition);
+    }
+
+    .feature-card:hover {
+      background: rgba(255,255,255,0.08);
+    }
+
+    .feature-card-icon {
+      width: 56px;
+      height: 56px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin: 0 auto 20px;
+    }
+
+    .feature-card h4 {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: white;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.8;
+    }
+
+    /* ===== 完売ツアーセクション ===== */
+    .section-soldout {
+      padding: 80px 80px;
+      text-align: center;
+    }
+
+    .soldout-count {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+
+    .soldout-desc {
+      color: var(--color-muted);
+      font-size: 0.9rem;
+      margin-bottom: 48px;
+    }
+
+    /* ===== 声のセクション ===== */
+    .section-testimonials {
+      background: white;
+      padding: 80px 80px;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      background: var(--color-bg);
+      border-radius: var(--border-radius);
+      padding: 28px 24px;
+    }
+
+    .testimonial-leader {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .testimonial-leader img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .testimonial-leader-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .testimonial-leader-handle {
+      font-size: 0.78rem;
+      color: var(--color-muted);
+    }
+
+    .testimonial-text {
+      font-size: 0.85rem;
+      line-height: 1.9;
+      color: var(--color-text);
+    }
+
+    /* ===== CTAセクション ===== */
+    .section-cta {
+      position: relative;
+      min-height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .cta-bg {
+      position: absolute;
+      inset: 0;
+      /* CTA背景画像URLをここに入力 */
+      background-image: url('https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=1600');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .cta-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+    }
+
+    .cta-content {
+      position: relative;
+      z-index: 1;
+      padding: 60px 20px;
+    }
+
+    .cta-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      color: var(--color-accent-light);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .cta-label::before,
+    .cta-label::after {
+      content: '';
+      width: 40px;
+      height: 1px;
+      background: var(--color-accent-light);
+    }
+
+    .cta-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300;
+      color: white;
+      margin-bottom: 14px;
+    }
+
+    .cta-desc {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9rem;
+      margin-bottom: 32px;
+    }
+
+    @media (max-width: 768px) {
+      .hero-content { padding: 0 20px 50px; }
+      .section-tours,
+      .section-features,
+      .section-soldout,
+      .section-testimonials { padding: 60px 20px; }
+      .features-cards { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ナビゲーション -->
+<nav>
+  <a href="index.html" class="nav-logo">GOWITHU<span>•</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html" class="active">トップ</a></li>
+    <li><a href="past-tours.html">過去の旅</a></li>
+    <li><a href="leader-apply.html">リーダーに応募</a></li>
+    <li><a href="faq.html">よくある質問</a></li>
+    <li><a href="https://line.me" class="btn-line" target="_blank">💬 LINEで相談</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ヒーロー -->
+<section class="hero page-content">
+  <!-- ▼ ここの background-image の URL を変更してください ▼ -->
+  <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600');"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-label">EXPERIENCE TRAVEL</p>
+    <h1 class="hero-title">好きな人と、<br>本物の旅を。</h1>
+    <p class="hero-subtitle">GOWITHUは、インフルエンサーや専門家が企画する少人数旅行サービスです。憧れのあの人と、特別な旅へ出かけましょう。</p>
+    <div class="hero-btns">
+      <a href="#tours" class="btn-primary">旅を探す →</a>
+      <a href="leader-apply.html" class="btn-outline">リーダーになる</a>
+    </div>
+  </div>
+</section>
+
+<!-- 募集中ツアー -->
+<section class="section-tours" id="tours">
+  <div class="section-header">
+    <div class="section-label center">CURRENT TOURS</div>
+    <h2>募集中の旅</h2>
+    <p>今すぐ参加できる旅を一覧でチェック</p>
+  </div>
+  <div class="cards-grid">
+
+    <!-- ▼ ツアーカード 1 ▼ -->
+    <a href="tour-detail.html" style="text-decoration:none; color:inherit;">
+    <div class="tour-card">
+      <div class="card-image-wrap">
+        <!-- ▼ 画像URLを変更 ▼ -->
+        <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?w=600" alt="島根ワイナリー">
+        <span class="card-badge">地方創生</span>
+        <span class="card-status 募集中">募集中</span>
+      </div>
+      <div class="card-body">
+        <div class="card-leader">
+          <!-- ▼ リーダーアイコンURLを変更 ▼ -->
+          <img src="https://i.pravatar.cc/60?img=11" alt="リーダー">
+          <span class="card-leader-name">田中 健太</span>
+        </div>
+        <h3 class="card-title">地方創生体験！島根のワイナリーと神話の旅</h3>
+        <p class="card-meta">📍 日本・島根 &nbsp;|&nbsp; 2泊3日</p>
+        <div class="card-tags">
+          <span class="tag">ワイン</span>
+          <span class="tag">神話</span>
+          <span class="tag">自然</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-price">¥148,000〜</span>
+          <span>定員12名</span>
+        </div>
+      </div>
+    </div>
+    </a>
+
+    <!-- ▼ ツアーカード 2 ▼ -->
+    <a href="tour-detail.html" style="text-decoration:none; color:inherit;">
+    <div class="tour-card">
+      <div class="card-image-wrap">
+        <img src="https://images.unsplash.com/photo-1543083477-4f785aeafaa9?w=600" alt="韓国ソウル">
+        <span class="card-badge">美容</span>
+        <span class="card-status 募集中">募集中</span>
+      </div>
+      <div class="card-body">
+        <div class="card-leader">
+          <img src="https://i.pravatar.cc/60?img=5" alt="リーダー">
+          <span class="card-leader-name">高橋 みく</span>
+        </div>
+        <h3 class="card-title">美容好き必見！韓国・ソウル美容グルメツアー</h3>
+        <p class="card-meta">📍 韓国・ソウル &nbsp;|&nbsp; 3泊4日</p>
+        <div class="card-tags">
+          <span class="tag">美容</span>
+          <span class="tag">グルメ</span>
+          <span class="tag">ショッピング</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-price">¥218,000〜</span>
+          <span>定員8名</span>
+        </div>
+      </div>
+    </div>
+    </a>
+
+    <!-- ▼ ツアーカード 3 ▼ -->
+    <a href="tour-detail.html" style="text-decoration:none; color:inherit;">
+    <div class="tour-card">
+      <div class="card-image-wrap">
+        <img src="https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?w=600" alt="富士山ヨガ">
+        <span class="card-badge">ヨガ</span>
+        <span class="card-status 残り">残り3名</span>
+      </div>
+      <div class="card-body">
+        <div class="card-leader">
+          <img src="https://i.pravatar.cc/60?img=9" alt="リーダー">
+          <span class="card-leader-name">中村 ゆい</span>
+        </div>
+        <h3 class="card-title">朝活リトリート！富士山麓でのアウトドアヨガ</h3>
+        <p class="card-meta">📍 日本・山梨 &nbsp;|&nbsp; 1泊2日</p>
+        <div class="card-tags">
+          <span class="tag">ヨガ</span>
+          <span class="tag">富士山</span>
+          <span class="tag">自然</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-price">¥98,000〜</span>
+          <span>定員15名</span>
+        </div>
+      </div>
+    </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- 特徴セクション -->
+<section class="section-features">
+  <div class="features-inner">
+    <div class="features-banner">
+      <div class="features-banner-icon">🏛</div>
+      <div class="features-banner-text">
+        <h3>体験の価値と旅の安全、二つの信頼が交差する</h3>
+        <!-- ▼ テキストを変更 ▼ -->
+        <p>「体験の価値（GOWITHU）」と「旅の安全（大手提携代理店）」が分かれているから、最高にエモくて最高に安全。</p>
+      </div>
+    </div>
+    <div class="features-cards">
+      <div class="feature-card">
+        <div class="feature-card-icon">👤</div>
+        <h4>リーダー審査制</h4>
+        <p>すべてのリーダーは事務局の厳正な審査を通過。信頼できる人だけが企画できます。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🏘</div>
+        <h4>事前コミュニティ</h4>
+        <p>出発前にオンライン親睦会を実施。知らない人と旅する不安をゼロにします。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🛡</div>
+        <h4>プロの手配</h4>
+        <p>航空券・宿泊は大手旅行会社（HIS等）が担当。法的にも安心な仕組みです。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 完売ツアー -->
+<section class="section-soldout">
+  <div class="section-label center">PAST POPULAR TOURS</div>
+  <h2 class="soldout-count">6件の旅が完売しました</h2>
+  <p class="soldout-desc">人気のツアーはすぐに定員に達します。気になる旅があれば、次回開催をお知らせします。</p>
+  <div class="cards-grid">
+
+    <!-- ▼ 完売カード 1 ▼ -->
+    <div class="tour-card">
+      <div class="card-image-wrap">
+        <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=600" alt="サントリーニ">
+        <span class="card-badge">絶景</span>
+        <div class="card-status">SOLD OUT</div>
+      </div>
+      <div class="card-body">
+        <div class="card-leader">
+          <img src="https://i.pravatar.cc/60?img=1" alt="高橋美咲">
+          <div>
+            <div class="card-leader-name">高橋 美咲</div>
+            <div style="font-size:0.75rem; color:var(--color-muted);">@misaki_travel</div>
+          </div>
+        </div>
+        <h3 class="card-title">憧れのあの人と、サントリーニの夕陽を見る旅</h3>
+        <p class="card-meta">📍 ギリシャ・サントリーニ &nbsp;|&nbsp; 4泊5日</p>
+        <div class="card-tags">
+          <span class="tag">夕陽鑑賞</span>
+          <span class="tag">ワイナリー</span>
+          <span class="tag">地元グルメ</span>
+        </div>
+        <button onclick="alert('次回開催の通知を登録しました！')" style="width:100%; padding:12px; background:var(--color-dark); color:white; border:none; border-radius:50px; cursor:pointer; font-size:0.85rem; margin-top:12px;">💬 次回開催をLINEで受け取る</button>
+      </div>
+    </div>
+
+    <!-- ▼ 完売カード 2 ▼ -->
+    <div class="tour-card">
+      <div class="card-image-wrap">
+        <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600" alt="京都サウナ">
+        <span class="card-badge">サウナ</span>
+        <div class="card-status">SOLD OUT</div>
+      </div>
+      <div class="card-body">
+        <div class="card-leader">
+          <img src="https://i.pravatar.cc/60?img=2" alt="中村優衣">
+          <div>
+            <div class="card-leader-name">中村 優衣</div>
+            <div style="font-size:0.75rem; color:var(--color-muted);">@yui_yoga</div>
+          </div>
+        </div>
+        <h3 class="card-title">ファンと過ごす、京都の美容サウナリトリート</h3>
+        <p class="card-meta">📍 日本・京都 &nbsp;|&nbsp; 1泊2日</p>
+        <div class="card-tags">
+          <span class="tag">サウナ</span>
+          <span class="tag">ヨガ</span>
+          <span class="tag">自然食</span>
+        </div>
+        <button onclick="alert('次回開催の通知を登録しました！')" style="width:100%; padding:12px; background:var(--color-dark); color:white; border:none; border-radius:50px; cursor:pointer; font-size:0.85rem; margin-top:12px;">💬 次回開催をLINEで受け取る</button>
+      </div>
+    </div>
+
+    <!-- ▼ 完売カード 3 ▼ -->
+    <div class="tour-card">
+      <div class="card-image-wrap">
+        <img src="https://images.unsplash.com/photo-1499856374560-0a5a9b396b63?w=600" alt="北海道ラベンダー">
+        <span class="card-badge">Photo</span>
+        <div class="card-status">SOLD OUT</div>
+      </div>
+      <div class="card-body">
+        <div class="card-leader">
+          <img src="https://i.pravatar.cc/60?img=3" alt="佐藤凛">
+          <div>
+            <div class="card-leader-name">佐藤 凛</div>
+            <div style="font-size:0.75rem; color:var(--color-muted);">@rin_photo</div>
+          </div>
+        </div>
+        <h3 class="card-title">Photo Tour in 北海道・富良野の絶景ラベンダー畑</h3>
+        <p class="card-meta">📍 日本・北海道 &nbsp;|&nbsp; 2泊3日</p>
+        <div class="card-tags">
+          <span class="tag">撮影</span>
+          <span class="tag">絶景</span>
+          <span class="tag">北海道</span>
+        </div>
+        <button onclick="alert('次回開催の通知を登録しました！')" style="width:100%; padding:12px; background:var(--color-dark); color:white; border:none; border-radius:50px; cursor:pointer; font-size:0.85rem; margin-top:12px;">💬 次回開催をLINEで受け取る</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- テスティモニアル -->
+<section class="section-testimonials">
+  <div style="text-align:center; margin-bottom:48px;">
+    <div class="section-label center">TESTIMONIALS</div>
+    <h2 style="font-family:var(--font-serif); font-size:2rem; font-weight:400;">先輩リーダーが語る、GOWITHUの魅力</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="testimonial-leader">
+        <img src="https://i.pravatar.cc/60?img=3" alt="佐藤凛">
+        <div>
+          <div class="testimonial-leader-name">佐藤 凛</div>
+          <div class="testimonial-leader-handle">@rin_photo</div>
+        </div>
+      </div>
+      <!-- ▼ テキストを変更 ▼ -->
+      <p class="testimonial-text">「自分のセンスで企画したツアーが実現した時の感動は何物にも代えられません。ファンからの言葉が、今までの投稿とは違う深さを感じさせてくれました。」</p>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-leader">
+        <img src="https://i.pravatar.cc/60?img=7" alt="田中翔太">
+        <div>
+          <div class="testimonial-leader-name">田中 翔太</div>
+          <div class="testimonial-leader-handle">@shota_foodie</div>
+        </div>
+      </div>
+      <p class="testimonial-text">「集客とか手配とか全部わからなかったけど、事務局が全部やってくれたので、企画するだけで楽しめました。自分がやりたいことだけに集中できて、最高の体験でした。」</p>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-leader">
+        <img src="https://i.pravatar.cc/60?img=2" alt="中村優衣">
+        <div>
+          <div class="testimonial-leader-name">中村 優衣</div>
+          <div class="testimonial-leader-handle">@yui_yoga</div>
+        </div>
+      </div>
+      <p class="testimonial-text">「バリのリトリートツアーを企画したんですが、参加者から『人生が変わった』って言ってもらえて。自分の得意を旅にして、誰かの人生に影響を与えられるって最高です。」</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTAセクション -->
+<section class="section-cta">
+  <!-- ▼ CTA背景画像URLを変更 ▼ -->
+  <div class="cta-bg" style="background-image: url('https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=1600');"></div>
+  <div class="cta-overlay"></div>
+  <div class="cta-content">
+    <div class="cta-label">JOIN US</div>
+    <h2 class="cta-title">旅を、もっと身近に。</h2>
+    <p class="cta-desc">最新のツアー情報をLINEで受け取る。</p>
+    <a href="https://line.me" target="_blank" class="btn-primary" style="background:white; color:var(--color-dark); margin:0 auto;">💬 公式LINEに登録する →</a>
+  </div>
+</section>
+
+<!-- フッター -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">GOWITHU<span>•</span></div>
+      <p class="footer-desc">好きな人と、本物の旅を。<br>インフルエンサーや専門家が企画する少人数旅行サービスです。</p>
+    </div>
+    <div class="footer-col">
+      <h4>ページ</h4>
+      <ul>
+        <li><a href="index.html">トップ</a></li>
+        <li><a href="past-tours.html">過去の旅</a></li>
+        <li><a href="leader-apply.html">リーダーに応募</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>サポート</h4>
+      <ul>
+        <!-- ▼ URLを変更 ▼ -->
+        <li><a href="#">特定商取引法に基づく表記</a></li>
+        <li><a href="#">プライバシーポリシー</a></li>
+        <li><a href="#">利用規約</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>お問い合わせ</h4>
+      <ul>
+        <li><a href="https://line.me" target="_blank">💬 公式LINE</a></li>
+        <!-- ▼ メールアドレスを変更 ▼ -->
+        <li><a href="mailto:info@gowithu.jp">info@gowithu.jp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <!-- ▼ 年・会社名を変更 ▼ -->
+    <span>© 2026 GOWITHU Inc. All rights reserved.</span>
+    <span>旅行業登録番号：〇〇〇〇〇</span>
+  </div>
+</footer>
+
+<!-- LINE浮きボタン -->
+<a href="https://line.me" target="_blank" class="float-line">
+  公式LINEで相談 →
+</a>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+</script>
+</body>
+</html>

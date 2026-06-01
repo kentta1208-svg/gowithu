@@ -1,0 +1,119 @@
+# ===== Decap CMS 設定ファイル =====
+# GitHubのリポジトリ情報をここに入力してください
+
+backend:
+  name: git-gateway          # Netlify Identity を使う設定
+  branch: main               # ▼ ブランチ名（通常は main または master）
+
+# アップロードした画像の保存先
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+# ===== 管理できるコンテンツの定義 =====
+collections:
+
+  # ── ① サイト基本情報 ──────────────────────────────
+  - name: "settings"
+    label: "⚙️ サイト基本設定"
+    files:
+      - name: "general"
+        label: "会社・サービス情報"
+        file: "content/settings.json"
+        fields:
+          - { label: "サービス名", name: "site_name", widget: "string", default: "GOWITHU" }
+          - { label: "キャッチコピー（ヒーロー大見出し）", name: "hero_title", widget: "string", default: "好きな人と、本物の旅を。" }
+          - { label: "ヒーロー説明文", name: "hero_subtitle", widget: "text" }
+          - { label: "ヒーロー背景画像", name: "hero_image", widget: "image" }
+          - { label: "公式LINE URL", name: "line_url", widget: "string", default: "https://line.me" }
+          - { label: "メールアドレス", name: "email", widget: "string" }
+          - { label: "旅行業登録番号", name: "travel_license", widget: "string" }
+          - { label: "フッターコピーライト", name: "copyright", widget: "string", default: "© 2026 GOWITHU Inc." }
+
+  # ── ② ツアー一覧 ──────────────────────────────────
+  - name: "tours"
+    label: "✈️ ツアー管理"
+    folder: "content/tours"
+    create: true             # 新規作成OK
+    slug: "{{slug}}"
+    fields:
+      - { label: "ツアータイトル", name: "title", widget: "string" }
+      - label: "ステータス"
+        name: "status"
+        widget: "select"
+        options:
+          - { label: "募集中", value: "open" }
+          - { label: "残りわずか", value: "few" }
+          - { label: "SOLD OUT", value: "soldout" }
+      - { label: "残り枠数（残りわずかの場合）", name: "remaining", widget: "number", required: false }
+      - { label: "カテゴリ・ジャンル", name: "category", widget: "string", hint: "例：ヨガ、絶景、グルメ" }
+      - { label: "目的地", name: "destination", widget: "string", hint: "例：ギリシャ・サントリーニ" }
+      - { label: "泊数・日数", name: "duration", widget: "string", hint: "例：4泊5日" }
+      - { label: "開催日程", name: "date", widget: "string", hint: "例：2026年9月12日〜16日" }
+      - { label: "参考予算（円）", name: "price", widget: "number" }
+      - { label: "定員", name: "capacity", widget: "number" }
+      - { label: "現在の参加人数", name: "current_members", widget: "number", required: false }
+      - { label: "サムネイル画像", name: "thumbnail", widget: "image" }
+      - { label: "スライド画像2枚目", name: "image2", widget: "image", required: false }
+      - { label: "スライド画像3枚目", name: "image3", widget: "image", required: false }
+      - { label: "タグ（カンマ区切り）", name: "tags", widget: "string", hint: "例：絶景,ワイン,地元グルメ" }
+      - label: "リーダー情報"
+        name: "leader"
+        widget: "object"
+        fields:
+          - { label: "名前", name: "name", widget: "string" }
+          - { label: "SNSハンドル", name: "handle", widget: "string", hint: "例：@misaki_travel" }
+          - { label: "プロフィール写真", name: "photo", widget: "image" }
+          - { label: "なぜこの旅を企画したか（本文）", name: "bio", widget: "markdown" }
+      - label: "旅程"
+        name: "schedule"
+        widget: "list"
+        fields:
+          - { label: "日目（数字）", name: "day", widget: "number" }
+          - { label: "タイトル", name: "title", widget: "string" }
+          - { label: "説明", name: "description", widget: "text" }
+
+  # ── ③ 完売ツアー（過去の旅） ─────────────────────
+  - name: "past_tours"
+    label: "📦 過去の旅（完売済み）"
+    folder: "content/past-tours"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "ツアータイトル", name: "title", widget: "string" }
+      - { label: "カテゴリ", name: "category", widget: "string" }
+      - { label: "目的地", name: "destination", widget: "string" }
+      - { label: "泊数・日数", name: "duration", widget: "string" }
+      - { label: "サムネイル画像", name: "thumbnail", widget: "image" }
+      - { label: "タグ（カンマ区切り）", name: "tags", widget: "string" }
+      - label: "リーダー情報"
+        name: "leader"
+        widget: "object"
+        fields:
+          - { label: "名前", name: "name", widget: "string" }
+          - { label: "SNSハンドル", name: "handle", widget: "string" }
+          - { label: "プロフィール写真", name: "photo", widget: "image" }
+
+  # ── ④ リーダーの声（テスティモニアル） ───────────
+  - name: "testimonials"
+    label: "💬 リーダーの声"
+    folder: "content/testimonials"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "名前", name: "name", widget: "string" }
+      - { label: "SNSハンドル", name: "handle", widget: "string" }
+      - { label: "プロフィール写真", name: "photo", widget: "image" }
+      - { label: "コメント本文", name: "comment", widget: "text" }
+
+  # ── ⑤ FAQ ────────────────────────────────────────
+  - name: "faq"
+    label: "❓ よくある質問"
+    folder: "content/faq"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "カテゴリ名", name: "category", widget: "string", hint: "例：ツアー参加について" }
+      - { label: "カテゴリアイコン（絵文字）", name: "icon", widget: "string", hint: "例：🧳" }
+      - { label: "質問", name: "question", widget: "string" }
+      - { label: "回答", name: "answer", widget: "text" }
+      - { label: "表示順（数字）", name: "order", widget: "number", default: 0 }
